@@ -1,0 +1,349 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=28mm,bottom=22mm,headheight=15pt,headsep=5mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\usepackage[unicode=true,colorlinks=true]{hyperref}
+\definecolor{coal}{HTML}{242424}
+\definecolor{slate}{HTML}{494949}
+\hypersetup{pdftitle={Sharp box discrepancy from joint Sato-Tate moments},pdfauthor={Mack Grenfell},linkcolor=coal,citecolor=coal,urlcolor=coal}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape Joint Sato--Tate moments}
+\fancyhead[R]{\color{slate}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\newcommand{\head}[1]{\par\vspace{10pt}\noindent{\large\bfseries\color{coal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\newcommand{\tophead}[1]{\noindent{\large\bfseries\color{coal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\newcommand{\para}[1]{\par\smallskip\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\norm}[1]{\lVert#1\rVert_*}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\ind}{\mathrm{1}}
+\newcommand{\dd}{\,d}
+\newcommand{\SL}{\mathrm{SL}_2}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\pg}[2]{\hyperlink{#1}{#2}}
+\newcommand{\dest}[1]{\hypertarget{#1}{}}
+\newcommand{\refno}[1]{\hyperlink{ref#1}{[#1]}}
+\newcommand{\bib}[2]{\par\smallskip\noindent\hangindent=2.1em\hangafter=1\hypertarget{ref#1}{\makebox[2.1em][l]{[#1]}}#2}
+\setlength{\parindent}{1.2em}\setlength{\emergencystretch}{1em}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\begingroup\setlength{\parindent}{0pt}
+{\fontsize{23}{27}\selectfont\bfseries Sharp box discrepancy from joint\\Sato--Tate moments\par}
+\vspace{9pt}
+{\color{slate}Mack Grenfell\hfill 29 December 2026\par}
+\vspace{15pt}
+Suppose the absolute value of the mean of every nonconstant product of normalized $\mathrm{SU}(2)$ characters is at most $B$. How accurately does this determine the mass of a box? In fixed dimension $k$ the sharp order as $B\to0$ is
+\[
+                  \sqrt B\,(\log(1/B))^{k-1}.
+\]
+Even a prescribed pattern of trace signs can have this much error. The lower bound persists for equally weighted tuples of traces of Legendre curves over one prime field.
+\par\endgroup
+\head{1.\quad Main theorem}
+Put $d\mu(\theta)=(2/\pi)\sin^2\theta\dd\theta$ on $[0,\pi]$. For $m\ge1$ set
+\[
+ u_m(\theta)=\frac{\sin(m\theta)}{m\sin\theta},\qquad
+ \chi_m=m u_m,\qquad u_{\vec m}=\prod_{i=1}^k u_{m_i}(\theta_i),
+\]
+with continuous endpoint values. Thus $\chi_m$ is the character of the $(m-1)$st symmetric power and $u_1=1$. For a probability law $\nu$ on $[0,\pi]^k$ define
+\[
+ M(\nu)=\sup_{\vec m\ne(1,\ldots,1)}|\nu(u_{\vec m})|,\qquad
+ D(\nu)=\sup_{I_1,\ldots,I_k}\left|\nu\Big(\prod_i I_i\Big)-\prod_i\mu(I_i)\right|.
+\]
+The $I_i$ are intervals with arbitrary endpoint conventions. For $0<B\le1$ write
+\[
+ J=\lceil\log_4(1/B)\rceil,\qquad T=\binom{J+k-1}{k-1},\qquad c=\frac{\cos 1}{56\pi}.
+\]
+\noindent\textbf{Theorem 1.}\enspace For every $k\ge1$,
+\[
+ c^k\sqrt B\,T\ \le\ \sup_{M(\nu)\le B}D(\nu)\
+ \le\ 10\cdot11^k\sqrt B\,T. \tag{1}
+\]
+The lower bound holds on any chosen strict sign box $\{\sigma_i\cos\theta_i>0,\ 1\le i\le k\}$. One can take a density between zero and two relative to $\mu^k$ whose proper marginals are the corresponding powers of $\mu$. Alternatively, for any prime $p\ge 2^{16}B^{-2}\log(2k)$ one can take $p$ equally weighted tuples of Legendre angles over $\FF_p$, allowing repetitions.
+
+\para{Arithmetic consequence.} For the independent rank-two systems of Fu, Lau, Li and Xi \refno{1}, \pg{fields}{Theorem 3} improves the fixed-data box error from $Q^{-1/(2(k+1))}$ to $Q^{-1/4}(1+\log Q)^{k-1}$ for $k\ge2$. Here $Q$ is the norm of the places. The lower bound in (1) concerns what the moment estimates alone imply. It leaves open the actual discrepancy of these systems.
+
+For example, for all sufficiently large primes $p$, every strict sign pattern occurs among Legendre traces over $\FF_p$ at any $k\le 0.2228\log p$ distinct shifts of one parameter. For $k\le (\log p)/32$ its count is $p2^{-k}(1+O(p^{-1/25}))$. See \pg{mixed}{Corollary 5}. Unmarked logarithms are natural.
+
+\newpage
+\dest{upper}\tophead{2.\quad A bound uniform in the dimension}
+The approximation follows the successive differences and stopping rule of Chen \refno{2}, \S13.3, after Smolyak \refno{3}. We use a triangular kernel to track the cost of every additional angle. Write
+\[
+ b_m(f)=\int f\chi_m\dd\mu,\qquad \norm{f}=\sum_{m\ge1}m|b_m(f)|.
+\]
+The $\chi_m$ form an orthonormal basis by the sine expansion of $f\sin\theta$. A continuous $f$ of finite norm therefore has the uniformly absolutely convergent expansion $\sum b_m(f)\chi_m$, since $|u_m|\le1$. For $M(\nu)\le B$ this gives
+\[
+ \left|(\nu-\mu^k)\left(\prod_i f_i(\theta_i)\right)\right|\le B\prod_i\norm{f_i}. \tag{2}
+\]
+
+\para{One interval.} Extend its indicator $h$ evenly to the circle of length $2\pi$. Mark both endpoints and their reflections, even at isolated points. At level $j\ge0$ let $\delta=2^{-j}$. Let $F_j$ be the convolution of $h$ with the law of the sum of two independent uniform variables on $[-\delta/2,\delta/2]$. Put $g_0=F_0$ and $g_j=F_j-F_{j-1}$ for $j>0$.
+
+For $j>0$ convolve the indicator of the $3\delta$-neighbourhood of the marked points with the same kernel to obtain $A_j$. Put $A_0=1$. Both $|g_j|$ and $|h-F_j|$ are at most $A_j$ pointwise. Indeed for $j>0$ the two errors vanish beyond distance $2\delta$, and $A_j$ is one within that distance. Its support on $[0,\pi]$ lies within $4\delta$ of the two original endpoints, since reflection cannot shorten the distance there. Thus
+\[
+  \mu(A_j)\le 11\delta,\qquad \norm{g_j}\le 6/\delta,\qquad \norm{A_j}\le 9/\delta. \tag{3}
+\]
+To verify the norms put $a_n(f)=\pi^{-1}\int_0^\pi f(\theta)\cos(n\theta)\dd\theta$. Then
+\[
+ b_m=a_{m-1}-a_{m+1},\qquad
+ \norm{f}\le |a_0(f)|+2\sum_{n\ge1}n|a_n(f)|.
+\]
+For an even step function of circular variation $V$, $|a_n|\le V/(2\pi n)$ for $n>0$. The convolution multiplier is $\lambda_n=(\sin(n\delta/2)/(n\delta/2))^2$, with $\lambda_0=1$. Parseval for the uniform density gives $\sum_{n\ge1}\lambda_n=\pi/\delta-1/2$. The nonconstant sum including its factor two therefore costs at most $V/\delta$. Use $V\le4$ for $h$, $V\le8$ for the neighbourhood indicator, and $a_0(g_j)=0$ when $j>0$. This proves (3), including level zero.
+
+\para{Stopping.} For coordinate $i$ attach a first subscript $i$ to these functions. Starting with budget $J$, expand the first indicator through level $J$. In its $j_1$ term expand the second through level $J-j_1$ and continue with the remaining budget. Retain
+\[
+ P=\sum_{j_1+\cdots+j_k\le J}\prod_{i=1}^k g_{i,j_i}.
+\]
+All level indices here and below are nonnegative. The construction is finite, including for measures with atoms at the interval endpoints.
+
+\newpage
+\noindent At the first remainder, say in coordinate $r$, one has $h_r-F_{r,j_r}$ with $j_r=J-\sum_{i<r}j_i$. Bound the later indicators by one. This gives the pointwise estimate
+\[
+ \left|\prod_i h_i-P\right|
+ \le \sum_{r=1}^k\ \sum_{j_1+\cdots+j_r=J}\prod_{i=1}^r A_{i,j_i}. \tag{4}
+\]
+There are at most $T$ terms of $P$ at any given total level. Thus (2) and (3) bound the error for $P$ by $2\cdot6^k B2^J T$. The $r$th inner sum in (4) has at most $T$ terms. Integrating its majorants against $\nu+\mu^k$ costs at most $T(2\cdot11^r2^{-J}+9^r B2^J)$. Since $2^{-J}\le\sqrt B$ and $B2^J\le2\sqrt B$, the sum is bounded as in (1) by geometric series.\done
+
+\head{3.\quad A sign box with the full logarithmic loss}
+Rahimi \refno{4}, Theorem C, already obtains the one-dimensional obstruction, including finite multisets. In higher dimensions we will add perturbations at distinct combinations of scales. Their contributions to one box all have the same sign. Their character moments are concentrated at different frequencies.
+
+\para{One scale.} On the positive half-line set $q=1$ on $(1/2,3/4)$, $q=-5/7$ on $(3/4,1)$ and zero elsewhere. Extend oddly. Then
+\[
+ \int_{\mathbb R}q(t)\dd t=\int_{\mathbb R}tq(t)\dd t=0,\qquad
+ \int_0^1q(t)\dd t=1/14 .
+\]
+For $w=2^{-j}$ set $H_j(\pi/2+v)=q(v/w)/(2\cos v)$ on $|v|\le1$, zero elsewhere. The $H_j$ have pairwise disjoint supports up to their zero endpoints, have mean zero and are bounded by one in absolute value. Their mass on the negative trace side satisfies
+\[
+ \int_{\pi/2}^{\pi}H_j\dd\mu
+  =\frac{w}{\pi}\int_0^1 q(t)\cos(wt)\dd t
+  \ge 4cw. \tag{5}
+\]
+Indeed the cosine decreases and the positive part precedes the negative part.
+
+Set $z=mw$. Cancellation of the denominator in $u_m$ gives
+\[
+ \int H_j u_m\dd\mu
+ =\frac{w}{\pi m}\int_{\mathbb R}q(t)\sin(m\pi/2+zt)\dd t .
+\]
+The trivial estimate and Taylor's formula after subtracting the constant and linear terms give
+\[
+ \left|\int H_j u_m\dd\mu\right|\le\frac{w^2}{\pi}\min\{z^{-1},z/3\}.
+\]
+Here $\int|q|\le1$ and $\int t^2|q(t)|\dd t\le2/3$. At any fixed $m$, splitting the geometric sequences at $z=\sqrt3$ shows that
+\[
+     \sum_{j\ge0} 4^j \left|\int H_j u_m\dd\mu\right|
+     \le\frac{4}{\pi\sqrt3}<1. \tag{6}
+\]
+
+\newpage
+\para{All scales together.} Use the density
+\[
+  1+\sum_{j_1+\cdots+j_k=J+1}\prod_i H_{j_i}(\theta_i) \tag{7}
+\]
+relative to $\mu^k$. At most one summand of the perturbation is nonzero at a point. Integrating out any coordinate kills it. For any product test, take absolute values and pull out $\prod_i 4^{-j_i}=4^{-J-1}$. Dropping the total-level restriction in the remaining nonnegative sum and using (6) gives
+\[
+                    M(\nu)\le 4^{-J-1}\le B/4.
+\]
+By (5) the excess over $2^{-k}$ on the all-negative box is at least
+\[
+  \binom{J+k}{k-1}(4c)^k2^{-J-1}\ \ge\ c^k T\sqrt B .
+\]
+Reflection in $\pi/2$ multiplies each $u_m$ by a sign, so any prescribed sign box works. The slack in the moment bound will pay for discretization.\done
+
+\head{4.\quad A finite obstruction on the Legendre trace grid}
+For an odd prime $p$ and $t\in\FF_p\setminus\{0,1\}$ let
+\[
+ E_t:y^2=x(x-1)(x-t),\qquad
+ a(t)=p+1-\#E_t(\FF_p),\qquad
+ 2\cos\theta(t)=a(t)/\sqrt p .
+\]
+We prove the equal-weight assertion of Theorem 1. Assume $p\ge2^{16} B^{-2}\log(2k)$.
+
+\para{Rounding with the sign fixed.} Put $x=2\cos\theta$ and $\delta=4/\sqrt p$. For $x\ne0$ replace $x$ by $a/\sqrt p$ of the same sign with
+\[
+                  0<|a|<2\sqrt p,\qquad a\equiv p+1\pmod4.
+\]
+Use the largest allowed magnitude at most $|x|$ if possible, otherwise the smallest allowed magnitude. Choose arbitrarily at zero, a null set. The displacement is at most $\delta$. By Waterhouse \refno{5}, Theorem 4.1, each such integer occurs as an ordinary elliptic trace, since $p\nmid a$. The group order is divisible by four and the field size is nonsquare. By Auer and Top \refno{6}, Theorem 1.1, every resulting isogeny class contains a Legendre curve.
+
+Write $\theta'$ for the rounded angle. Differentiation gives
+\[
+ \left|\frac{du_m}{dx}\right|
+ =\frac{|\cos(m\theta)-u_m(\theta)\cos\theta|}{2\sin^2\theta}
+ \le\frac{1}{\sin^2\theta}.
+\]
+Along the segment between $x$ and its replacement the squared sine is at least $\tfrac34\sin^2\theta$. Indeed either the magnitude decreases or both magnitudes are at most $\delta<1$. Since $\int\sin^{-2}\theta\dd\mu=2$, we obtain
+\[
+ \int|u_m(\theta')-u_m(\theta)|\dd\mu(\theta)\le3\delta. \tag{8}
+\]
+\newpage
+\noindent For $m\ge3$ the same comparison gives
+\[
+ \int u_m(\theta')^2\dd\mu(\theta)\le\frac{8}{3m^2}\le\frac1m.
+\]
+At $m=2$ use (8) to bound the integral by $1/4+6\delta\le1/2$. For $m=1$ the bound is equality. In particular both rounded and original nonconstant factors have $L^1(\mu)$ norm at most $1/\sqrt2$.
+
+Let $\rho$ denote the rounded law of (7), reflected first if needed. In a product with $s\ge1$ nonconstant factors, telescope the rounding one coordinate at a time. The original density is at most two, so (8) bounds the total change by
+\[
+  6\delta\,s\,2^{-(s-1)/2}\le12\delta=48/\sqrt p\le B/4 .
+\]
+We have proved $M(\rho)\le B/2$. Also, writing $D_{\vec m}=\prod_i m_i$, the second moment under $\rho$ of $u_{\vec m}$ is at most $2/D_{\vec m}$. The box excess is unchanged.
+
+\para{All degrees at once.} Set $n=p$. Let $\alpha$ be the probability of the prescribed box under $\rho$. Take $\lfloor n\alpha\rfloor$ independent draws conditional on the box and $\lfloor n(1-\alpha)\rfloor$ independent draws conditional on the complement, omitting empty strata. If one point is left, place it deterministically in the box on the rounded grid. Thus the box count is $\lceil n\alpha\rceil$ and the empirical mean of each test has bias at most $2/n\le B/4$ relative to $\rho$.
+
+For one test, abbreviate $D=D_{\vec m}$. The sum of variances is bounded by the sum of the uncentred second moments over the random draws, at most $V=2n/D$ by the two floors. Each centred summand is bounded by two in magnitude. For their sum $S$ the two-sided Bennett estimate gives
+\[
+ \PP(|S|\ge t)\le 2\exp\left[-\frac t4\log(1+2t/V)\right].
+\]
+Indeed for $\lambda>0$, expanding the exponential gives
+$\log\EE e^{\pm\lambda S}\le V(e^{2\lambda}-1-2\lambda)/4$.
+Take $2\lambda=\log(1+2t/V)$ and use
+$(1+u)\log(1+u)-u\ge (u/2)\log(1+u)$ for $u\ge0$.
+
+At $t=nB/4$, concavity gives $\log(1+BD/4)\ge(B/4)\log(1+D)\ge(B/8)(1+\log D)$. With $s_0=nB^2/128\ge4\log(2k)$, the probability of any failure is at most
+\[
+       2 e^{-s_0}\sum_{\vec m}D_{\vec m}^{-s_0}
+       =2 e^{-s_0}\zeta(s_0)^k<1.
+\]
+Indeed $\zeta(s)-1\le 2^{-s}(1+2/(s-1))\le3\cdot 2^{-s}$ here, so $k\log\zeta(s_0)<0.45$. There exists a sample passing every test at tolerance $B$ while retaining the excess from (7). Each coordinate is a genuine Legendre angle. We do not impose a shared parameter on the sample.\done
+
+\newpage
+\dest{signs}\tophead{5.\quad A longer range for the occurrence of every sign pattern}
+There is a difference between obtaining the right relative frequencies and guaranteeing that a pattern occurs. For the latter it is enough to integrate a single nonnegative test supported on each sign box.
+
+\para{Theorem 2.} Put $A=4+256/(15\pi)$. If $M(\nu)\le B$ then every strict sign box $S$ satisfies
+\[
+                     \nu(S)\ge 8^{-k}\big[1-B(A^k-1)\big]. \tag{9}
+\]
+In particular, suppose $B\le Q^{-1/2+o(1)}$. Uniformly in $S$ we have
+\begin{align*}
+ \nu(S)&=2^{-k}\big(1+O(Q^{-1/25})\big)
+     &&\text{for } k\le(\log Q)/32,\\
+ \nu(S)&\ge(1-o(1))8^{-k}
+     &&\text{for } k\le\left(\frac1{2\log A}-\varepsilon\right)\log Q
+\end{align*}
+for any fixed $\varepsilon>0$. The second coefficient before subtracting $\varepsilon$ is $0.2228005\ldots$. The $o(1)$ in the tolerance must be uniform over the data in question.
+
+\para{Proof.} For a positive sign take $f(\theta)=4\max(0,\cos\theta)^2$, and for a negative sign use its reflection. The key calculation is
+\[
+               \mu(f)=1/2,\qquad \norm{f}=2+128/(15\pi). \tag{10}
+\]
+Indeed $f(\theta)\sin\theta$ equals $\sin\theta+\sin(3\theta)$ on the first half-interval and vanishes on the second. The odd coefficients $b_m$ vanish except $b_1=b_3=1/2$. For $m$ even, integration of the two sine products gives
+\[
+    b_m=\frac{16(-1)^{m/2}m}{\pi(m^2-1)(m^2-9)}.
+\]
+The weighted absolute sum converges. To evaluate it, first omit absolute values on the rational expression
+\[
+ \frac{m^2}{(m^2-1)(m^2-9)}
+ =\frac{9}{8(m^2-9)}-\frac{1}{8(m^2-1)} .
+\]
+Over positive even $m$ its sum is zero, because $\sum_{m\ {\rm even}}(m^2-r^2)^{-1}=1/(2r^2)$ for $r=1,3$ by telescoping. The only negative summand is $-4/15$ at $m=2$. The absolute sum is therefore $8/15$, proving (10).
+
+In (2) omit the constant product term. The test product has mean $2^{-k}$ under $\mu^k$, costs at most $B2^{-k}(A^k-1)$ in error and is bounded by $4^k\ind_S$. This proves (9) and the longer range. For relative frequencies enlarge the tolerance if necessary and use (1) with $B=Q^{-1/2+o(1)}$. For large $Q$ we have $J\le0.37\log Q$ and
+\[
+ 22^k T\le[22e(1+J/k)]^k\le Q^{0.208}
+\]
+by monotonicity of the middle expression in $k$ and substitution of $(\log Q)/32$. Multiplication by $10\sqrt B$ gives the first range.\done
+
+\newpage
+\dest{fields}\tophead{6.\quad Joint angles over function fields}
+Let $X$ be a smooth projective geometrically connected curve of genus $g$ over $\FF_q$. On a common nonempty open set $U$ take $k$ lisse rank-two $\overline{\mathbb Q}_\ell$-sheaves $\mathcal F_i$, where $\ell\nmid q$. Fix an embedding of the coefficient field into $\mathbb C$. Assume pointwise purity of weight zero, with arithmetic and geometric monodromy both $\SL$ in each coordinate. Assume also that
+\[
+             \bigotimes_i\Sym^{m_i-1}\mathcal F_i \tag{11}
+\]
+has no geometric invariants or coinvariants whenever some $m_i>1$ and all $m_i\ge1$.
+
+Write $N$ for the sum of the degrees of the points removed, and $b$ for the largest upper ramification break of any $\mathcal F_i$ there, taking zero if all are tame. Let $A_d>0$ be the number of degree-$d$ closed points of $U$, and set $Q=q^d$. At such a point $v$ write the eigenvalues of geometric Frobenius in coordinate $i$ as $\exp(\pm\sqrt{-1}\theta_i(v))$ with $\theta_i(v)\in[0,\pi]$. Give the $A_d$ resulting tuples equal weights to form $\nu_d$.
+
+\para{Theorem 3.} The upper bound in (1) and the sign estimate (9) hold for $\nu_d$ with
+\[
+         B=\min\left\{1,\frac{(6g+1+N(b+3))\sqrt Q}{d A_d}\right\}.
+\]
+For fixed $g,N,b,k$ this gives $D(\nu_d)\ll_{g,N,b,k} Q^{-1/4}(1+\log Q)^{k-1}$.
+
+\para{Proof.} Proposition 5.1 of Fu, Lau, Li and Xi \refno{1} bounds the sum of Frobenius traces of (11) over these points in absolute value by
+\[
+                  (6g+1+N(b+3))\frac{\sqrt Q}{d}\prod_i m_i.
+\]
+Division by $A_d\prod_i m_i$ gives exactly the required moment bound. The trivial estimate is one. Also $dA_d=Q+O_g(\sqrt Q)+O(N)$ by the Weil bound, since the points over proper intermediate fields cost at most $\sum_{e\le d/2}\#X(\FF_{q^e})=O_g(\sqrt Q)$. Apply Theorems 1 and 2.\done
+
+The rectangular truncation of \refno{1}, Lemma 5.2, balances $1/L$ against $BL^k$, giving the exponent $1/(2(k+1))$ in their Theorem 5.1. Stopping by total level improves this exponent for each $k\ge2$ with the same input on character sums.
+
+\para{An independence criterion.} For each pair of sheaves suppose some geometric inertia group has infinite image in one and finite image in the other. Then the joint geometric group is the full product. In particular (11) is geometrically irreducible of rank greater than one for each nonconstant test.
+
+\newpage
+\noindent Indeed the identity component of the joint closure projects onto each connected factor. Its Lie algebra is a subdirect product of simple Lie algebras. For any chosen pair, pass to a finite-index subgroup of the distinguishing inertia group to lie in that component and kill the finite image. Its other image is still infinite, hence has positive-dimensional closure. The two Lie projections cannot form the graph of an isomorphism.
+
+Induct on $k$. If the first $k-1$ factors give a full product, the kernel of projection onto them is an ideal in the last simple factor. If it is zero, the last projection is a surjective map from the first $k-1$ factors and hence an isomorphism on a single summand, zero on the others. This was excluded. Thus the Lie algebra and then the group are full products, proving the criterion.\done
+
+\head{7.\quad One parameter for mixed trace families}
+Take $q$ odd. Choose for each coordinate a nonconstant rational function $f_i$ on $X$ and one of the following sheaves on the line, pulled back by $f_i$. Over a residue field $K$ the normalized traces at a regular argument $s$ are
+\[
+ \frac{|K|+1-\#E_s(K)}{\sqrt{|K|}},
+ \qquad
+ -\frac{1}{\sqrt{|K|}}\sum_{x\in K^\times}\psi_K(x+s/x).
+\]
+Here $E_s$ is the Legendre curve of \S4 and $\psi_K$ is the extension by trace of a fixed nontrivial additive character of $\FF_q$. The minus sign is part of our Kloosterman convention. Remove all preimages of the singularities of the respective sheaves.
+
+\para{Corollary 4.} Theorem 3 applies whenever the following geometric sets, chosen according to each coordinate, are pairwise distinct.
+\[
+    f_i^{-1}(\{0,1,\infty\})\quad\text{for Legendre},\qquad
+    f_i^{-1}(\{0\})\quad\text{for Kloosterman}.
+\]
+In particular the Kloosterman pullbacks need no zero exclusive to each function as in \refno{1}, Theorem 1.5. For example one may use $t(t-1),t(t-2),(t-1)(t-2)$ together.
+
+\para{Proof.} The normalized sheaves have determinant one, weight zero and geometric group $\SL$ by the standard monodromy theorems \refno{7}--\refno{9}. Normalization multiplies geometric Frobenius in degree $d$ by $q^{-d/2}$. Legendre inertia is tame with a single nontrivial unipotent block at $0,1$ and its quadratic twist at infinity. Kloosterman inertia is unipotent with a single block at zero. At infinity it acts irreducibly with Swan conductor one, hence a single break $1/2$. Its image there is finite. Indeed a normal finite-index subgroup acts unipotently by local monodromy, so its nonzero fixed space is the entire representation by irreducibility.
+
+\newpage
+A nonconstant pullback preserves the connected monodromy group. Indeed a separable cover is finite étale after shrinking, hence gives a finite-index image on fundamental groups. Shrinking the base surjects on the old fundamental group, and a purely inseparable factor induces an equivalence of étale sites. A finite-index subgroup of a dense subgroup of a connected algebraic group is still dense. Locally the inertia image likewise has finite index in the original inertia image, by the finite extension of local fields. The displayed sets are therefore precisely the loci of infinite inertia. Apply the criterion of \S6.\done
+
+\dest{mixed}\para{Corollary 5.} Over $\FF_p$, take $X=\mathbb P^1$ and $f_i(t)=t+h_i$, with shifts distinct within each type. Between the two types any coincidences are allowed. For a prescribed tuple of strict signs let $Z$ count admissible $t\in\FF_p$ with those signs. Uniformly as $p\to\infty$,
+\begin{align*}
+ Z&=p\,2^{-k}\big(1+O(p^{-1/25})\big)
+ &&\text{if }k\le(\log p)/32,\\
+ Z&\ge (1-o(1))p\,8^{-k}
+ &&\text{if }k\le\left(\frac1{2\log A}-\varepsilon\right)\log p .
+\end{align*}
+In particular every binary word in the second range occurs at consecutive parameters in either family. Singular parameters and zero traces do not count as either sign.
+
+\para{Proof.} The sets in Corollary 4 have different sizes across types. Within the Legendre type, a two-element set cannot be stable under a nonzero translation for $p>2$. Thus $g=0$, $N\le2k+1$, $b\le1/2$ and $A_1\ge p-2k$ give $B\le p^{-1/2+o(1)}$ in Theorem 3. Multiply Theorem 2 by $A_1$.\done
+
+\head{8.\quad Progressions and shorter sets}
+For a progression $P\subseteq\FF_p$ of $H>2k$ distinct terms, keep the shifts of Corollary 5 and choose uniformly among admissible $t\in P$. Then the upper estimate (1) and (9) apply with
+\[
+       B=\min\left\{1,\frac{Ck\sqrt p(1+\log p)}{H-2k}\right\}
+\]
+for an absolute $C$. In particular if $H\ge p^{1/2+\eta}$, $0<\eta\le1/2$ fixed, the count in $P$ is $H2^{-k}(1+O_\eta(p^{-2\eta/25}))$ for $k\le\eta(\log p)/16$. Use $Q=p^{2\eta}$ in Theorem 2.
+
+Indeed twist (11) for a nonconstant test of rank $D=\prod_i m_i$ by any Artin--Schreier character $e^{2\pi i ut/p}$. Geometric irreducibility persists and $D>1$. Thus $H^2_c=0$ by duality and $H^0_c=0$ on the open curve. The twisted sheaf is tame at finite punctures and has breaks at most one at infinity, as groups above that break act trivially on every factor.
+
+\newpage
+Grothendieck--Ogg--Shafarevich now gives $\dim H^1_c\le(N-1)D\le2kD$. The trace formula and Deligne's weight bound \refno{10} give a complete sum at most $2kD\sqrt p$ in absolute value. The normalized Fourier coefficients of $\ind_P$ have absolute sum $O(1+\log p)$, by the geometric sum estimate $\min(H/p,1/(2|u|))$ after scaling the nonzero frequencies to $0<|u|\le p/2$ by the common difference. Fourier inversion and division by $D$ times the admissible count prove the bound.\done
+
+\para{Almost every translate.} Fix any $H$ distinct offsets with $H\ge p^\eta$ and $0<\eta\le1$ fixed. Keep the shifts of Corollary 5 fixed with $k\le\min(\eta/4,1/64)\log p$. For a proportion $1-o(1)$ of translates of the set of offsets, every sign word simultaneously has count $(1+o(1))H2^{-k}$. The estimates are uniform, though the exceptional translates may depend on both sets.
+
+For one word let $Y$ count occurrences under a random translation. Its mean is $H2^{-k}(1+O(p^{-1/25}))$. At most $Hk^2$ ordered pairs of offsets have overlapping shifted lists. For these, bound the joint probability by the single-word probability. On the other pairs Corollary 5 gives $2^{-2k}(1+O(p^{-1/25}))$. Hence
+\[
+ \sum_{\text{words}}\EE\left|\frac{Y}{H2^{-k}}-1\right|^2
+       \ll 2^kp^{-1/25}+k^24^k/H=o(1).
+\]
+The maximum squared error is bounded by the sum. Apply Markov's inequality.\done
+
+\head{References}
+{\small\raggedright
+\bib{1}{L. Fu, Y.-K. Lau, W.-C. W. Li and P. Xi. \href{https://arxiv.org/pdf/2406.10106}{\textit{Equidistribution of Kloosterman sums over function fields}}. IMRN (2025), rnaf229. Numbering follows arXiv:2406.10106.}
+\bib{2}{W. Chen. \href{https://hexagonmath.org/pdf/2612.04694v2}{\textit{Joint Frobenius distributions for elliptic curves over $\mathbb Q$ and the strong Tate conjecture}}. Hexagon 2612.04694v2 (2026), \S13.3.}
+\bib{3}{S. A. Smolyak. \href{https://www.mathnet.ru/eng/dan27586}{\textit{Quadrature and interpolation formulas for tensor products of certain classes of functions}}. Dokl. Akad. Nauk SSSR 148 (1963), 1042--1045.}
+\bib{4}{A. M. Rahimi. \href{https://arxiv.org/pdf/2610.16169}{\textit{Wasserstein rates of all orders for the Sato--Tate law of Kloosterman sums}}. arXiv:2610.16169v2 (2026).}
+\bib{5}{W. C. Waterhouse. \href{https://archive.numdam.org/item/10.24033/asens.1183.pdf}{\textit{Abelian varieties over finite fields}}. Ann. Sci. ENS 2 (1969), 521--560.}
+\bib{6}{R. Auer and J. Top. \href{https://arxiv.org/pdf/math/0106273}{\textit{Legendre elliptic curves over finite fields}}. arXiv:math/0106273.}
+\bib{7}{N. M. Katz. \href{https://web.math.princeton.edu/~nmk/mellin324book.pdf}{\textit{Convolution and equidistribution}}. Princeton, 2012, Ch. 15.}
+\bib{8}{N. M. Katz. \href{https://web.math.princeton.edu/~nmk/Katz-GKM.pdf}{\textit{Gauss sums, Kloosterman sums, and monodromy groups}}. Princeton, 1988.}
+\bib{9}{C. Perret-Gentil. \href{https://arxiv.org/pdf/1609.09628}{\textit{Integral monodromy groups of Kloosterman sheaves}}. arXiv:1609.09628, Prop. 4.1.}
+\bib{10}{P. Deligne. \href{https://doi.org/10.1007/BF02684780}{\textit{La conjecture de Weil II}}. Publ. Math. IHÉS 52 (1980), 137--252.}
+}
+\par\smallskip
+\noindent{\footnotesize\color{slate}AI-generated preprint by OpenAI Codex. Finite checks cover the stopping identity, selected coefficients and Legendre trace grids. No person has checked the mathematics. No formal verification.}
+\end{document}

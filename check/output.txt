@@ -1,0 +1,7 @@
+$ python3 -B check/check.py
+Exact stopping identities: 210
+Exact sign coefficients, tails and two wavelet moments passed.
+Trace grids including zero when admissible: 93 primes
+Sign base and threshold: 9.432488724203361 0.22280051557255168
+Relative loss coefficient: 0.2076127422381291
+
