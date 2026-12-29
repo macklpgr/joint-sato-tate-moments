@@ -2,7 +2,7 @@
 
 Mack Grenfell · 29 December 2026
 
-[Read the paper](paper/main.pdf) · [TeX source](paper/main.tex)
+[Read the paper](paper/main.pdf) · [TeX source](paper/main.tex) · [Interactive page](https://onlytheorems.com/paper/joint-sato-tate-moments) · [Author’s page](https://mackgrenfell.com/maths/papers/joint-sato-tate-moments)
 
 Suppose the mean of each nonconstant product of normalized SU(2) characters has absolute value at most B. How far can the probability of a box be from its predicted value? In fixed dimension k the sharp order as B tends to zero is √B times (log(1/B))ᵏ⁻¹.
 
